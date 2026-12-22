@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workflow Mese su Mese & Sprint · NAM × Pillar Creative Hub</title>
+<link rel="stylesheet" href="hub.css">
+<script>(function(){try{const t=localStorage.getItem('pillar_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+  .m-cell{
+    text-align:center; padding:6px 4px!important; cursor:pointer; user-select:none;
+    transition:.12s; min-width:68px;
+  }
+  .m-pill{
+    display:block; border-radius:7px; padding:5px 4px; font-size:11.5px; font-weight:800;
+    line-height:1.15; border:1.5px solid transparent;
+  }
+  .m-pill small{display:block; font-size:10px; font-weight:600; opacity:.82; margin-top:1px}
+  .m-off{background:var(--bg); color:var(--muted); border-color:var(--line); opacity:.6}
+  .m-cast{background:var(--blue-soft); color:var(--blue); border-style:dashed; border-color:var(--blue)}
+  .m-test{background:var(--warm-soft); color:var(--warm); border-color:rgba(138,106,31,0.35)}
+  .m-scale{background:var(--purple-soft); color:var(--purple); border-color:rgba(124,58,237,0.35)}
+  .m-cell:hover .m-pill{transform:scale(1.04); filter:brightness(0.97)}
+  .cap-bar-wrap{background:var(--bg); border:1px solid var(--line); border-radius:999px; height:12px; overflow:hidden; margin-top:8px}
+  .cap-bar{height:100%; background:var(--purple); transition:.25s}
+  .cap-bar.over{background:var(--hot)}
+
+  /* Gantt 14gg */
+  .tl-wrap{overflow-x:auto}
+  .tl{
+    display:grid; grid-template-columns:175px repeat(11, minmax(66px,1fr));
+    grid-template-rows:auto auto repeat(4, auto); gap:7px 5px; min-width:920px; font-size:12px;
+  }
+  .tl-wk{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:800; border-bottom:1.5px solid var(--line); padding-bottom:4px; text-align:center}
+  .tl-day{background:var(--bg); border-radius:7px; padding:6px 4px; text-align:center; font-weight:800}
+  .tl-day small{display:block; font-weight:600; color:var(--muted); font-size:10.5px}
+  .tl-day.hl{background:#15150f; color:#fff}
+  .tl-day.hl small{color:#d8b4fe}
+  .tl-day.key{background:var(--purple); color:#fff}
+  .tl-day.key small{color:#f3e8ff}
+  .tl-lane{display:flex; flex-direction:column; justify-content:center; padding-right:8px; border-right:1.5px solid var(--line)}
+  .tl-lane b{font-size:13px; font-weight:850}
+  .tl-lane span{font-size:11px; color:var(--muted)}
+  .bar{border-radius:8px; padding:8px 9px; font-weight:750; line-height:1.2; border:1.5px solid transparent}
+  .bar small{display:block; font-weight:500; opacity:.85; margin-top:2px; font-size:11px}
+  .bar.pil{background:var(--blue-soft); color:var(--blue); border-color:rgba(29,78,216,0.28)}
+  .bar.pil.soft{border-style:dashed; background:transparent}
+  .bar.cpy{background:var(--purple-soft); color:var(--purple); border-color:rgba(124,58,237,0.3)}
+  .bar.cpy.soft{border-style:dashed; background:transparent}
+  .bar.sht{background:var(--accent-soft); color:var(--accent); border-color:rgba(26,95,74,0.3)}
+  .bar.sht.soft{border-style:dashed; background:transparent}
+  .bar.edt{background:#15150f; color:#fff}
+  :root[data-theme="dark"] .bar.edt{background:#f0efe8; color:#12120f}
+  .bar.buf{background:var(--warm-soft); color:var(--warm); border-style:dashed; border-color:var(--warm)}
+</style>
+</head>
+<body class="hub-page">
+<nav class="hub-nav" aria-label="Navigazione piattaforma Pillar">
+  <div class="hub-nav-inner">
+    <a class="hub-brand" href="index.html"><span class="dot-nam">NAM</span> × Pillar · Creative Hub</a>
+    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar 12 Paesi <span class="pill-n">3.944</span></a><a class="hub-tab" href="produzione.html">Produzione & Slot <span class="pill-n">Copy</span></a><a class="hub-tab active" href="workflow.html">Workflow Mese/Mese <span class="pill-n">12 Paesi</span></a><a class="hub-tab" href="talent.html">Talent & Casting <span class="pill-n">15</span></a></div>
+    <div class="hub-right">
+      <button class="hub-btn" type="button" onclick="(function(){const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('pillar_theme',d)}catch(e){}})()">Tema</button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>Workflow Operativo Mese su Mese &amp; Sprint 14 Giorni</h1>
+      <div class="sub">Piano <b>modulabile mese per mese</b> su tutti i 12 paesi: clicca su qualsiasi cella per spostare un paese tra Off, Testing (3/sett) e Scaling (9/sett) e ricalcolare subito volumi, talent e budget annuale.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="hub-btn" onclick="applyPreset('base')">Piano Base (1.500 video)</button>
+      <button class="hub-btn" onclick="applyPreset('fast')">Accelerazione Q2</button>
+      <button class="hub-btn" onclick="applyPreset('q1')">Solo 4 Paesi Q1</button>
+    </div>
+  </div>
+
+  <div class="kpis" id="wfKpis"></div>
+
+  <!-- Pianificatore Mese su Mese Modulabile -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>Pianificatore Mese su Mese (Clicca sulle celle per modulare)</h2>
+        <p>Quando attivi un nuovo paese, il mese precedente si segna automaticamente come <b>T-30 Casting</b> per attivare la ricerca talent su TalentDesk.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700">
+        <span class="badge b-exp">T-30 Casting</span>
+        <span class="badge b-test">TEST · 3/sett · 2 talent</span>
+        <span class="badge b-scale">SCALE · 9/sett · 3-4 talent</span>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="planTable"></table>
+    </div>
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:13px">
+      <div id="budgetSummary"></div>
+      <div style="color:var(--muted)">1 mese = 4,33 settimane · Scaling = 9 video/sett (media 8-10) · Testing = 3 video/sett</div>
+    </div>
+    <div class="cap-bar-wrap"><div class="cap-bar" id="capBar" style="width:0%"></div></div>
+  </div>
+
+  <!-- Gantt Sprint 14 Giorni -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>Ciclo Operativo Giorno per Giorno (Sprint 14 Giorni · G0 → G14)</h2>
+        <p>A regime gli sprint girano in parallelo: ogni settimana Pillar riceve i nuovi copy il <b>Martedì 12:00</b>, approva entro <b>Giovedì 12:00</b> e riceve il batch video finito il <b>Giovedì 18:00</b>.</p>
+      </div>
+      <span class="badge b-green">Zero sovrapposizioni · Buffer fix Venerdì</span>
+    </div>
+
+    <div class="tl-wrap">
+      <div class="tl">
+        <div></div>
+        <div class="tl-wk" style="grid-column:2 / span 6">Settimana 1 · Strategia, Copy &amp; Approvazione</div>
+        <div class="tl-wk" style="grid-column:8 / span 5">Settimana 2 · Shooting, Editing &amp; Consegna</div>
+
+        <div></div>
+        <div class="tl-day hl">Ven<small>G0</small></div>
+        <div class="tl-day">Lun<small>G3</small></div>
+        <div class="tl-day key">Mar<small>G4</small></div>
+        <div class="tl-day">Mer<small>G5</small></div>
+        <div class="tl-day key">Gio<small>G6</small></div>
+        <div class="tl-day">Ven<small>G7</small></div>
+        <div class="tl-day">Lun<small>G10</small></div>
+        <div class="tl-day">Mar<small>G11</small></div>
+        <div class="tl-day">Mer<small>G12</small></div>
+        <div class="tl-day hl">Gio<small>G13</small></div>
+        <div class="tl-day">Ven<small>G14</small></div>
+
+        <div class="tl-lane" style="grid-row:3"><b>PILLAR</b><span>Team Ads &amp; Country</span></div>
+        <div class="bar pil" style="grid-column:2;grid-row:3">Dati &amp; Priorità<small>Call 30m: CPL + focus</small></div>
+        <div class="bar pil" style="grid-column:4 / span 3;grid-row:3">Check &amp; Approvazione Script (48h)<small>Cut-off fisso Giovedì ore 12:00 nella pagina Produzione</small></div>
+        <div class="bar pil soft" style="grid-column:11 / span 2;grid-row:3">Check video &amp; Go-Live<small>Eventuali fix entro Ven 13:00</small></div>
+
+        <div class="tl-lane" style="grid-row:4"><b>NAM COPY</b><span>Matteo + Luca + Native</span></div>
+        <div class="bar cpy" style="grid-column:2 / span 2;grid-row:4">Angoli &amp; Winner<small>Radar + Ad Account</small></div>
+        <div class="bar cpy" style="grid-column:4;grid-row:4">Consegna Copy<small>Mar ore 12:00</small></div>
+        <div class="bar cpy soft" style="grid-column:9 / span 3;grid-row:4">Preparazione Sprint N+1 (in parallelo)<small>Nuovi script + revisione madrelingua settimana dopo</small></div>
+
+        <div class="tl-lane" style="grid-row:5"><b>NAM TALENT</b><span>Michael + Talent locali</span></div>
+        <div class="bar sht soft" style="grid-column:4 / span 3;grid-row:5">Pre-booking calendario talent<small>Slot bloccati in anticipo su tutti i paesi</small></div>
+        <div class="bar sht" style="grid-column:7 / span 3;grid-row:5">Shooting studio / cantiere + Upload raw<small>Solo su script approvati · Controllo audio/luce in giornata</small></div>
+
+        <div class="tl-lane" style="grid-row:6"><b>NAM EDITING</b><span>Marco + Team Editor</span></div>
+        <div class="bar edt" style="grid-column:8 / span 4;grid-row:6">Montaggio, Sottotitoli Native, UI Pillar &amp; QA Meta → Consegna Gio 18:00<small>9:16 + 4:5 · Cartelle Drive/Frame.io con naming ready-to-launch</small></div>
+        <div class="bar buf" style="grid-column:12;grid-row:6">Buffer Fix<small>Revisioni rapide</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'pillar_wf_plan_v1';
+const MONTHS = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
+const COUNTRIES = [
+  {code:'IT', name:'🇮🇹 Italia'}, {code:'ES', name:'🇪🇸 Spagna'},
+  {code:'FR', name:'🇫🇷 Francia'}, {code:'PL', name:'🇵🇱 Polonia'},
+  {code:'DE', name:'🇩🇪 Germania'}, {code:'AT', name:'🇦🇹 Austria'},
+  {code:'GB', name:'🇬🇧 UK'}, {code:'IE', name:'🇮🇪 Irlanda'},
+  {code:'GR', name:'🇬🇷 Grecia'}, {code:'CZ', name:'🇨🇿 Rep. Ceca'},
+  {code:'RO', name:'🇷🇴 Romania'}, {code:'FI', name:'🇫🇮 Finlandia'},
+];
+// 0=off, 1=testing(3/w), 2=scaling(9/w)
+const PRESETS = {
+  base: {
+    IT:[2,2,2,2,2,2,2,2,2,2,2,2], ES:[2,2,2,2,2,2,2,2,2,2,2,2],
+    FR:[1,1,1,2,2,2,2,2,2,2,2,2], PL:[1,1,1,2,2,2,2,2,2,2,2,2],
+    DE:[0,0,0,1,1,1,2,2,2,2,2,2], AT:[0,0,0,1,1,1,1,1,1,2,2,2],
+    GB:[0,0,0,1,1,1,2,2,2,2,2,2], IE:[0,0,0,1,1,1,1,1,1,2,2,2],
+    GR:[0,0,0,1,1,1,1,1,1,1,1,1], CZ:[0,0,0,1,1,1,1,1,1,1,1,1],
+    RO:[0,0,0,0,0,0,1,1,1,1,1,1], FI:[0,0,0,0,0,0,1,1,1,1,1,1],
+  },
+  fast: {
+    IT:[2,2,2,2,2,2,2,2,2,2,2,2], ES:[2,2,2,2,2,2,2,2,2,2,2,2],
+    FR:[1,1,2,2,2,2,2,2,2,2,2,2], PL:[1,1,2,2,2,2,2,2,2,2,2,2],
+    DE:[0,1,1,2,2,2,2,2,2,2,2,2], AT:[0,0,1,1,2,2,2,2,2,2,2,2],
+    GB:[0,1,1,2,2,2,2,2,2,2,2,2], IE:[0,0,1,1,1,2,2,2,2,2,2,2],
+    GR:[0,0,0,1,1,1,2,2,2,2,2,2], CZ:[0,0,0,1,1,1,1,1,1,2,2,2],
+    RO:[0,0,0,0,1,1,1,1,2,2,2,2], FI:[0,0,0,0,1,1,1,1,1,1,2,2],
+  },
+  q1: {
+    IT:[2,2,2,2,2,2,2,2,2,2,2,2], ES:[2,2,2,2,2,2,2,2,2,2,2,2],
+    FR:[1,1,1,1,1,1,1,1,1,1,1,1], PL:[1,1,1,1,1,1,1,1,1,1,1,1],
+    DE:[0,0,0,0,0,0,0,0,0,0,0,0], AT:[0,0,0,0,0,0,0,0,0,0,0,0],
+    GB:[0,0,0,0,0,0,0,0,0,0,0,0], IE:[0,0,0,0,0,0,0,0,0,0,0,0],
+    GR:[0,0,0,0,0,0,0,0,0,0,0,0], CZ:[0,0,0,0,0,0,0,0,0,0,0,0],
+    RO:[0,0,0,0,0,0,0,0,0,0,0,0], FI:[0,0,0,0,0,0,0,0,0,0,0,0],
+  }
+};
+
+let plan = {};
+function load(){
+  try{ const r = localStorage.getItem(KEY); plan = r ? JSON.parse(r) : structuredClone(PRESETS.base); }
+  catch(e){ plan = structuredClone(PRESETS.base); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(plan)); }catch(e){} }
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 2000);
+}
+function applyPreset(name){
+  plan = structuredClone(PRESETS[name]); save(); render();
+  toast('Scenario caricato: ' + name.toUpperCase());
+}
+function toggleCell(code, m){
+  plan[code][m] = (plan[code][m] + 1) % 3;
+  save(); render();
+}
+
+function render(){
+  const wkByMonth = new Array(12).fill(0);
+  const talByMonth = new Array(12).fill(0);
+  let activeCountries = 0;
+
+  let head = '<thead><tr><th style="min-width:130px">Paese</th>' + MONTHS.map(m=>`<th style="text-align:center">${m}</th>`).join('') + '<th style="text-align:right">Video/anno</th></tr></thead>';
+  let body = '<tbody>';
+
+  COUNTRIES.forEach(c => {
+    const arr = plan[c.code] || new Array(12).fill(0);
+    if(arr.some(v=>v>0)) activeCountries++;
+    let rowYear = 0;
+    let firstActive = arr.findIndex(v=>v>0);
+    body += `<tr><td><b>${c.name}</b></td>`;
+    arr.forEach((v, m) => {
+      const wv = v===2 ? 9 : (v===1 ? 3 : 0);
+      const tl = v===2 ? 4 : (v===1 ? 2 : 0);
+      wkByMonth[m] += wv;
+      talByMonth[m] += tl;
+      rowYear += Math.round(wv * 4.33);
+      let pill = '<span class="m-pill m-off">Off<small>0/sett</small></span>';
+      if(v===2) pill = '<span class="m-pill m-scale">SCALE<small>9/sett</small></span>';
+      else if(v===1) pill = '<span class="m-pill m-test">TEST<small>3/sett</small></span>';
+      else if(firstActive === m+1) pill = '<span class="m-pill m-cast">T-30<small>Casting</small></span>';
+      body += `<td class="m-cell" onclick="toggleCell('${c.code}', ${m})" title="Clicca per cambiare fase">${pill}</td>`;
+    });
+    body += `<td style="text-align:right;font-weight:800;font-variant-numeric:tabular-nums">${rowYear}</td></tr>`;
+  });
+
+  const totalYear = wkByMonth.reduce((acc, w)=>acc + Math.round(w * 4.33), 0);
+  const peakWk = Math.max(...wkByMonth);
+  const peakTal = Math.max(...talByMonth);
+
+  body += '</tbody><tfoot><tr style="background:var(--bg);font-weight:800"><td>Video / sett</td>' +
+    wkByMonth.map(w=>`<td style="text-align:center;font-variant-numeric:tabular-nums">${w}</td>`).join('') +
+    `<td style="text-align:right;color:var(--purple)">${totalYear.toLocaleString('it-IT')}</td></tr>` +
+    '<tr style="background:var(--bg);color:var(--muted);font-size:12px"><td>Talent attivi</td>' +
+    talByMonth.map(t=>`<td style="text-align:center;font-variant-numeric:tabular-nums">${t}</td>`).join('') +
+    `<td style="text-align:right">Picco ${peakTal}</td></tr></tfoot>`;
+
+  document.getElementById('planTable').innerHTML = head + body;
+
+  const cap = 1500;
+  const extra = Math.max(0, totalYear - cap);
+  const pct = Math.min(100, Math.round((totalYear / cap) * 100));
+  const extraRate = peakWk > 60 ? 100 : 110;
+  const extraCost = extra * extraRate;
+
+  document.getElementById('wfKpis').innerHTML = `
+    <div class="kpi accent"><b>${totalYear.toLocaleString('it-IT')}</b><span>Video stimati/anno (contratto base: 1.500)</span></div>
+    <div class="kpi"><b>${wkByMonth[0]} → ${peakWk}</b><span>Video / settimana (da Gennaio a picco)</span></div>
+    <div class="kpi green"><b>${activeCountries} / 12</b><span>Paesi attivi nell'anno</span></div>
+    <div class="kpi"><b>${peakTal}</b><span>Talent attivi a regime (con backup)</span></div>
+  `;
+
+  const bar = document.getElementById('capBar');
+  bar.style.width = pct + '%';
+  bar.classList.toggle('over', extra > 0);
+  document.getElementById('budgetSummary').innerHTML = extra > 0
+    ? `<b>Contratto base €180.000 (1.500 video)</b> + <span style="color:var(--hot);font-weight:800">${extra.toLocaleString('it-IT')} video extra a €${extraRate} (€${extraCost.toLocaleString('it-IT')})</span>`
+    : `<b>Coperto al 100% dal contratto base €180.000/anno</b> (restano <b>${(cap - totalYear).toLocaleString('it-IT')}</b> video di margine per campagne extra).`;
+}
+
+load(); render();
+</script>
+</body>
+</html>

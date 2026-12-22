@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talent & Casting 12 Paesi · NAM × Pillar Creative Hub</title>
+<link rel="stylesheet" href="hub.css">
+<script>(function(){try{const t=localStorage.getItem('pillar_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+  .cov-strip{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px}
+  .cov-pill{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:8px 12px; display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700;
+  }
+  .cov-pill.ok{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
+  .kanban{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; align-items:start}
+  @media (max-width:980px){.kanban{grid-template-columns:1fr}}
+  .k-col{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:14px; display:flex; flex-direction:column; gap:12px; min-height:420px;
+  }
+  .k-col.col-app{border-top:4px solid var(--accent)}
+  .k-col.col-int{border-top:4px solid var(--purple)}
+  .k-col.col-new{border-top:4px solid var(--warm)}
+  .k-head{display:flex; align-items:center; justify-content:space-between; padding-bottom:8px; border-bottom:1px solid var(--line)}
+  .k-head b{font-size:15px; font-weight:850}
+  .t-card{
+    background:var(--bg); border:1px solid var(--line); border-radius:12px;
+    padding:13px; display:flex; flex-direction:column; gap:10px; transition:.14s;
+  }
+  .t-card:hover{border-color:var(--purple); box-shadow:0 6px 16px rgba(0,0,0,0.06)}
+  .t-top{display:flex; gap:12px; align-items:center}
+  .t-ava{
+    width:60px; height:60px; border-radius:50%; object-fit:cover; object-position:center top;
+    border:2px solid var(--card); box-shadow:0 3px 10px rgba(0,0,0,0.12); flex:none;
+  }
+  .t-meta h4{margin:0; font-size:15px; font-weight:850; display:flex; align-items:center; gap:6px}
+  .t-meta .role{font-size:12.5px; color:var(--muted); font-weight:600; margin-top:2px}
+  .t-tags{display:flex; flex-wrap:wrap; gap:5px}
+  .t-note{font-size:12.5px; color:var(--ink); line-height:1.38; opacity:.88}
+  .t-actions{display:flex; flex-wrap:wrap; gap:6px; padding-top:8px; border-top:1px solid var(--line)}
+  .t-btn{
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:7px; padding:5px 9px; font-size:12px; font-weight:700;
+    cursor:pointer; font-family:inherit; transition:.12s;
+  }
+  .t-btn:hover{border-color:var(--purple); color:var(--purple)}
+  .t-btn.to-int{background:var(--purple-soft); color:var(--purple); border-color:transparent}
+  .t-btn.to-app{background:var(--accent-soft); color:var(--accent); border-color:transparent}
+  .t-btn.to-rej{color:var(--muted)}
+</style>
+</head>
+<body class="hub-page">
+<nav class="hub-nav" aria-label="Navigazione piattaforma Pillar">
+  <div class="hub-nav-inner">
+    <a class="hub-brand" href="index.html"><span class="dot-nam">NAM</span> × Pillar · Creative Hub</a>
+    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar 12 Paesi <span class="pill-n">3.944</span></a><a class="hub-tab" href="produzione.html">Produzione & Slot <span class="pill-n">Copy</span></a><a class="hub-tab" href="workflow.html">Workflow Mese/Mese <span class="pill-n">12 Paesi</span></a><a class="hub-tab active" href="talent.html">Talent & Casting <span class="pill-n">15</span></a></div>
+    <div class="hub-right">
+      <button class="hub-btn" type="button" onclick="(function(){const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('pillar_theme',d)}catch(e){}})()">Tema</button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>Analisi &amp; Selezione Talent (12 Paesi)</h1>
+      <div class="sub">Profili selezionati su TalentDesk NAM (modello Vito: 45-60 anni, volto credibile da imprenditore o tecnico edile). Pillar può guardare i profili, lasciare note e spostarli in 1 clic in <b>Interessanti</b> o <b>Approvati</b>.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="hub-btn" onclick="resetTalents()">Ripristina demo</button>
+    </div>
+  </div>
+
+  <div class="kpis" id="talKpis"></div>
+
+  <!-- Copertura per paese -->
+  <div class="cov-strip" id="covStrip"></div>
+
+  <!-- Filtri -->
+  <div class="filters" id="tFilters">
+    <button class="chip on" data-c="ALL">Tutti i paesi</button>
+    <button class="chip" data-c="IT">🇮🇹 IT</button>
+    <button class="chip" data-c="ES">🇪🇸 ES</button>
+    <button class="chip" data-c="FR">🇫🇷 FR</button>
+    <button class="chip" data-c="PL">🇵🇱 PL</button>
+    <button class="chip" data-c="DE">🇩🇪 DE</button>
+    <button class="chip" data-c="EXP">🇪🇺 Altri Expansion</button>
+    <input class="inp" id="tSearch" type="search" placeholder="Cerca nome, ruolo o note..." style="margin-left:auto;min-width:220px">
+  </div>
+
+  <!-- Kanban 3 colonne -->
+  <div class="kanban">
+    <div class="k-col col-new">
+      <div class="k-head"><b>Da valutare</b><span class="badge b-test" id="cnt-new">0</span></div>
+      <div id="col-new" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+    <div class="k-col col-int">
+      <div class="k-head"><b>Interessanti (Shortlist)</b><span class="badge b-scale" id="cnt-int">0</span></div>
+      <div id="col-int" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+    <div class="k-col col-app">
+      <div class="k-head"><b>Approvati (Pronti a girare)</b><span class="badge b-green" id="cnt-app">0</span></div>
+      <div id="col-app" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Dettaglio Talent & Note Pillar -->
+<div class="modal-bg" id="tModalBg" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <div style="display:flex;gap:14px;align-items:center">
+        <img id="tmImg" class="t-ava" style="width:72px;height:72px" src="" alt="">
+        <div>
+          <h3 id="tmName"></h3>
+          <div id="tmRole" style="font-size:13px;color:var(--muted);margin-top:2px"></div>
+        </div>
+      </div>
+      <button class="hub-btn" onclick="closeTModal()">Chiudi</button>
+    </div>
+    <div class="grid2" style="margin-bottom:12px">
+      <div class="card" style="margin:0;padding:12px">
+        <div style="font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:750">Valutazione tecnica provino</div>
+        <div id="tmTech" style="margin-top:6px;font-size:13.5px;font-weight:600"></div>
+      </div>
+      <div class="card" style="margin:0;padding:12px">
+        <div style="font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:750">Script test girato</div>
+        <div id="tmScript" style="margin-top:6px;font-size:13.5px;font-style:italic"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Note &amp; Feedback Pillar su questo talent</label>
+      <textarea class="inp" id="tmNotes" placeholder="Es. Ottima credibilità da imprenditore, approviamo per TOF e MOF..."></textarea>
+    </div>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px">
+      <div style="display:flex;gap:6px">
+        <button class="t-btn" onclick="setStatusFromModal('new')">Da valutare</button>
+        <button class="t-btn to-int" onclick="setStatusFromModal('int')">Sposta in Interessanti</button>
+        <button class="t-btn to-app" onclick="setStatusFromModal('app')">Approva Talent ✓</button>
+      </div>
+      <button class="hub-btn primary" onclick="saveTNotes()">Salva Note</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'pillar_talents_v1';
+const TARGETS = {IT:3, ES:3, FR:2, PL:2, DE:2};
+const DEFAULT_TALENTS = [
+  {id:'t1', name:'Vito M.', age:54, country:'IT', flag:'🇮🇹', role:'Imprenditore edile · Volto top ad IT', img:'media/1667611711819143-0.jpg', status:'app', score:'9.6/10', tech:'Audio studio PRO · Luce naturale · Ritmo DR eccellente', script:'"Sai davvero dove finiscono i soldi del tuo cantiere?" (761K reach)', notes:'Volto benchmark Pillar Italia. Già contrattualizzato e attivo su TOF/MOF/BOF.'},
+  {id:'t2', name:'Marco R.', age:48, country:'IT', flag:'🇮🇹', role:'Geometra & Direttore Lavori', img:'assets/talents/it_2.jpg', status:'app', score:'9.1/10', tech:'Audio nitido · Set ufficio + cantiere · Molto naturale', script:'"Quanti soldi hai regalato quest anno per un DDT perso?"', notes:'Perfetto come secondo volto Scaling IT per evitare creative fatigue.'},
+  {id:'t3', name:'Carlos M.', age:51, country:'ES', flag:'🇪🇸', role:'Constructor · Madrid', img:'assets/talents/face_de.jpg', status:'app', score:'9.2/10', tech:'Madrelingua ES · Tono autorevole · Set cantiere reale', script:'"Facturas más que nunca, pero al cerrar la obra el margen desaparece."', notes:'Approvato per lancio Scaling Spagna (4-5 video/sett).'},
+  {id:'t4', name:'Elena G.', age:46, country:'ES', flag:'🇪🇸', role:'Arquitecta Técnica · Barcelona', img:'assets/talents/es_1.jpg', status:'int', score:'8.9/10', tech:'Ottima presenza camera · Ideale per MOF/Demo UI WhatsApp', script:'"Una foto del albarán por WhatsApp y el coste ya está en la obra."', notes:'In shortlist per completare il team ES con un taglio gestionale/ufficio.'},
+  {id:'t5', name:'Laurent D.', age:55, country:'FR', flag:'🇫🇷', role:'Entrepreneur BTP · Lyon', img:'assets/talents/fr_2.jpg', status:'app', score:'9.3/10', tech:'Madrelingua FR · Credibilità 10/10 su pubblico BTP over 45', script:'"Tu sais vraiment combien te rapporte ton chantier avant la fin du mois ?"', notes:'Talent titolare Testing Francia (3 re-shoot/sett).'},
+  {id:'t6', name:'Philippe L.', age:50, country:'FR', flag:'🇫🇷', role:'Conducteur de travaux · Lille', img:'assets/talents/face_fr.jpg', status:'int', score:'8.7/10', tech:'Buona dizione · Disponibile 2 volte/sett · Backup ideale', script:'"Fini les factures perdues dans le camion..."', notes:'Ottimo backup FR per coprire ferie o passare a Scaling in Q2.'},
+  {id:'t7', name:'Marek K.', age:49, country:'PL', flag:'🇵🇱', role:'Właściciel firmy budowlanej · Varsavia', img:'assets/talents/face_pl.jpg', status:'app', score:'9.0/10', tech:'Madrelingua PL · Diretto, zero recitazione forzata', script:'"Wiesz dokładnie, ile zarabiasz na każdej budowie?"', notes:'Talent titolare Testing Polonia.'},
+  {id:'t8', name:'Tomasz W.', age:46, country:'PL', flag:'🇵🇱', role:'Inżynier budowy · Cracovia', img:'assets/talents/pl_2.jpg', status:'new', score:'8.6/10', tech:'Audio pulito · Disponibile da subito per provino live', script:'"Twoi pracownicy nie potrzebują kolejnej aplikacji."', notes:'Da valutare come secondo volto backup Polonia.'},
+  {id:'t9', name:'Katrin S.', age:47, country:'DE', flag:'🇩🇪', role:'Bauleiterin · Monaco', img:'assets/talents/de_2.jpg', status:'int', score:'8.8/10', tech:'Tedesco Hochdeutsch · Tono preciso e professionale', script:'"Weißt du wirklich, wo dein Geld auf der Baustelle bleibt?"', notes:'Pronta per apertura Q2 Germania (T-30gg).'},
+  {id:'t10', name:'Lukas H.', age:44, country:'AT', flag:'🇦🇹', role:'Baumeister · Vienna', img:'assets/talents/at_1.jpg', status:'new', score:'8.5/10', tech:'Set cantiere reale · Ottimo per DACH (DE + AT)', script:'Provino su dolore Excel e fatture cantiere.', notes:'Candidatura fresca da TalentDesk per apertura Austria/DACH.'},
+  {id:'t11', name:'David B.', age:56, country:'GB', flag:'🇬🇧', role:'Site Manager · Manchester', img:'assets/talents/uk_1.jpg', status:'new', score:'9.1/10', tech:'Accento UK autentico · Volto stile Vito molto forte', script:'"Still chasing receipts and spreadsheets every Sunday night?"', notes:'Top candidato UK per Q2 Expansion.'},
+  {id:'t12', name:'Claire O.', age:48, country:'IE', flag:'🇮🇪', role:'Quantity Surveyor · Dublino', img:'assets/talents/ie_1.jpg', status:'new', score:'8.7/10', tech:'Molto chiara su demo software e margini', script:'Provino MOF demo WhatsApp + margini cantiere.', notes:'Candidata Irlanda Q2.'},
+  {id:'t13', name:'Nikos P.', age:53, country:'GR', flag:'🇬🇷', role:'Civil Engineer · Atene', img:'assets/talents/gr_1.jpg', status:'new', score:'8.8/10', tech:'Espressivo, ottimo hook visivo', script:'Provino dolore gestione subappalti e costi.', notes:'Candidato Grecia Q2.'},
+  {id:'t14', name:'Petra N.', age:45, country:'CZ', flag:'🇨🇿', role:'Project Manager Edilizia · Praga', img:'assets/talents/cz_1.jpg', status:'new', score:'8.5/10', tech:'Luce studio pulita · Madrelingua CZ', script:'Provino demo WhatsApp + fatture.', notes:'Candidata Rep. Ceca Q2.'},
+  {id:'t15', name:'Andrei M.', age:47, country:'RO', flag:'🇷🇴', role:'Antreprenor Construcții · Bucarest', img:'assets/talents/ro_1.jpg', status:'new', score:'8.9/10', tech:'Energico, set cantiere reale già pronto', script:'Provino re-shoot winner Italia.', notes:'Mercato Romania scoperto lato video (solo 18% video nel radar).'}
+];
+
+let talents = [];
+let curC = 'ALL';
+let modalId = null;
+
+function load(){
+  try{ const r = localStorage.getItem(KEY); talents = r ? JSON.parse(r) : structuredClone(DEFAULT_TALENTS); }
+  catch(e){ talents = structuredClone(DEFAULT_TALENTS); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(talents)); }catch(e){} }
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 2100);
+}
+function moveTalent(id, st){
+  const t = talents.find(x=>x.id===id);
+  if(!t) return;
+  t.status = st; save(); render();
+  const lbl = {new:'Da valutare', int:'Interessanti', app:'Approvati'}[st];
+  toast(t.name + ' spostato in ' + lbl);
+}
+function openTModal(id){
+  modalId = id;
+  const t = talents.find(x=>x.id===id);
+  document.getElementById('tmImg').src = t.img;
+  document.getElementById('tmName').textContent = `${t.flag} ${t.name} (${t.age} anni)`;
+  document.getElementById('tmRole').textContent = `${t.role} · Valutazione NAM: ${t.score}`;
+  document.getElementById('tmTech').textContent = t.tech;
+  document.getElementById('tmScript').textContent = t.script;
+  document.getElementById('tmNotes').value = t.notes || '';
+  document.getElementById('tModalBg').hidden = false;
+}
+function closeTModal(){ document.getElementById('tModalBg').hidden = true; }
+function saveTNotes(){
+  const t = talents.find(x=>x.id===modalId);
+  if(t){ t.notes = document.getElementById('tmNotes').value.trim(); save(); render(); toast('Note salvate per ' + t.name); }
+  closeTModal();
+}
+function setStatusFromModal(st){
+  if(modalId){ moveTalent(modalId, st); closeTModal(); }
+}
+function resetTalents(){
+  talents = structuredClone(DEFAULT_TALENTS); save(); render(); toast('Lista talent demo ripristinata');
+}
+
+function render(){
+  const q = document.getElementById('tSearch').value.trim().toLowerCase();
+  const filtered = talents.filter(t => {
+    if(curC==='EXP' && ['IT','ES','FR','PL','DE'].includes(t.country)) return false;
+    if(curC!=='ALL' && curC!=='EXP' && t.country!==curC) return false;
+    if(q && !(`${t.name} ${t.role} ${t.country} ${t.notes}`).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const cNew = talents.filter(x=>x.status==='new').length;
+  const cInt = talents.filter(x=>x.status==='int').length;
+  const cApp = talents.filter(x=>x.status==='app').length;
+  document.getElementById('talKpis').innerHTML = `
+    <div class="kpi"><b>${talents.length}</b><span>Profili preselezionati in piattaforma</span></div>
+    <div class="kpi warn"><b>${cNew}</b><span>Da valutare da Pillar</span></div>
+    <div class="kpi accent"><b>${cInt}</b><span>In Shortlist (Interessanti)</span></div>
+    <div class="kpi green"><b>${cApp}</b><span>Approvati e pronti per shooting</span></div>
+  `;
+
+  // Coverage strip for key Q1/Q2 countries
+  document.getElementById('covStrip').innerHTML = Object.entries(TARGETS).map(([c, tgt])=>{
+    const app = talents.filter(t=>t.country===c && t.status==='app').length;
+    const fl = (talents.find(t=>t.country===c)||{flag:''}).flag;
+    return `<div class="cov-pill ${app>=tgt?'ok':''}">${fl} ${c}: <b>${app} / ${tgt}</b> approvati</div>`;
+  }).join('');
+
+  ['new','int','app'].forEach(col => {
+    const list = filtered.filter(t=>t.status===col);
+    document.getElementById('cnt-'+col).textContent = list.length;
+    document.getElementById('col-'+col).innerHTML = list.map(t => `
+      <div class="t-card">
+        <div class="t-top">
+          <img class="t-ava" src="${t.img}" alt="${t.name}">
+          <div class="t-meta">
+            <h4>${t.flag} ${t.name} <span style="font-size:12px;color:var(--muted);font-weight:600">${t.age} anni</span></h4>
+            <div class="role">${t.role}</div>
+            <div class="t-tags" style="margin-top:5px">
+              <span class="badge b-gray">NAM ${t.score}</span>
+              <span class="badge b-exp">${t.country}</span>
+            </div>
+          </div>
+        </div>
+        <div class="t-note">${t.notes}</div>
+        <div class="t-actions">
+          ${col!=='int' ? `<button class="t-btn to-int" onclick="moveTalent('${t.id}','int')">★ Interessante</button>` : ''}
+          ${col!=='app' ? `<button class="t-btn to-app" onclick="moveTalent('${t.id}','app')">✓ Approva</button>` : ''}
+          ${col!=='new' ? `<button class="t-btn" onclick="moveTalent('${t.id}','new')">↩ Da valutare</button>` : ''}
+          <button class="t-btn" style="margin-left:auto" onclick="openTModal('${t.id}')">Scheda</button>
+        </div>
+      </div>
+    `).join('') || '<div style="color:var(--muted);font-size:13px;padding:12px;text-align:center">Nessun profilo in questa colonna.</div>';
+  });
+}
+
+document.querySelectorAll('#tFilters .chip').forEach(btn=>btn.addEventListener('click', ()=>{
+  document.querySelectorAll('#tFilters .chip').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on'); curC = btn.dataset.c; render();
+}));
+document.getElementById('tSearch').addEventListener('input', render);
+load(); render();
+</script>
+</body>
+</html>

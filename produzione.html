@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Produzione & Slot · NAM × Pillar Creative Hub</title>
+<link rel="stylesheet" href="hub.css">
+<script>(function(){try{const t=localStorage.getItem('pillar_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+  .st-select{
+    border:1px solid var(--line); border-radius:999px; padding:4px 10px;
+    font-size:12px; font-weight:750; cursor:pointer; font-family:inherit;
+    background:var(--card); color:var(--ink);
+  }
+  .st-bozza{background:var(--line); color:var(--muted); border-color:transparent}
+  .st-check{background:var(--warm-soft); color:var(--warm); border-color:transparent}
+  .st-approvato{background:var(--blue-soft); color:var(--blue); border-color:transparent}
+  .st-shooting{background:var(--purple-soft); color:var(--purple); border-color:transparent}
+  .st-editing{background:#e4e4e7; color:#18181b; border-color:transparent}
+  .st-consegnato{background:var(--accent-soft); color:var(--accent); border-color:transparent}
+  .copy-preview{
+    max-width:340px; font-size:12.5px; color:var(--muted);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .slot-rules{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin-top:14px}
+  .slot-rule{background:var(--bg); border:1px solid var(--line); border-left:4px solid var(--purple); border-radius:10px; padding:12px 14px}
+  .slot-rule b{display:block; font-size:13px; margin-bottom:3px}
+  .slot-rule span{font-size:12.5px; color:var(--muted)}
+</style>
+</head>
+<body class="hub-page">
+<nav class="hub-nav" aria-label="Navigazione piattaforma Pillar">
+  <div class="hub-nav-inner">
+    <a class="hub-brand" href="index.html"><span class="dot-nam">NAM</span> × Pillar · Creative Hub</a>
+    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar 12 Paesi <span class="pill-n">3.944</span></a><a class="hub-tab active" href="produzione.html">Produzione & Slot <span class="pill-n">Copy</span></a><a class="hub-tab" href="workflow.html">Workflow Mese/Mese <span class="pill-n">12 Paesi</span></a><a class="hub-tab" href="talent.html">Talent & Casting <span class="pill-n">15</span></a></div>
+    <div class="hub-right">
+      <button class="hub-btn" type="button" onclick="(function(){const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('pillar_theme',d)}catch(e){}})()">Tema</button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>Matrice Country, Slot &amp; Documento di Produzione</h1>
+      <div class="sub">Quanti video produciamo per ogni mercato, mix TOF/MOF/BOF, stato dei singoli brief e <b>editor copy/script integrato</b> condiviso tra NAM e Pillar.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="hub-btn" onclick="exportCSV()">Esporta CSV</button>
+      <button class="hub-btn primary" onclick="openNewModal()">+ Aggiungi Video / Brief</button>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <!-- Matrice Country & Slot -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>Matrice Country &amp; Allocazione Slot (Q1 attivo)</h2>
+        <p>Ogni slot è 1 video originale in 1 lingua (senza doppi hook). Gli slot sono riallocabili tra mercati a inizio mese dentro il monte di 1.500 video/anno.</p>
+      </div>
+      <span class="badge b-scale">22-26 video / settimana</span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Paese</th><th>Fase</th><th>Volumi / sett</th><th>Mix Formati</th><th>Talent attivi</th><th>Copy &amp; Madrelingua</th><th>Focus creativo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>🇮🇹 Italia</b></td><td><span class="badge b-scale">Scaling</span></td><td><b>8-10 video</b></td>
+            <td><span class="badge b-scale">4-5 TOF</span> <span class="badge b-gray">3 MOF</span> <span class="badge b-exp">1-2 BOF</span></td>
+            <td><b>3-4 talent</b> (Vito + backup)</td><td>Luca (NAM) + Check Matteo</td><td>Nuovi angoli cantiere, mini VSL, demo WhatsApp</td>
+          </tr>
+          <tr>
+            <td><b>🇪🇸 Spagna</b></td><td><span class="badge b-scale">Scaling</span></td><td><b>8-10 video</b></td>
+            <td><span class="badge b-scale">4-5 TOF</span> <span class="badge b-gray">3 MOF</span> <span class="badge b-exp">1-2 BOF</span></td>
+            <td><b>3-4 talent</b> madrelingua ES</td><td>Luca + Native ES</td><td>Gergo obra/facturas, margini e controllo costi</td>
+          </tr>
+          <tr>
+            <td><b>🇫🇷 Francia</b></td><td><span class="badge b-test">Testing</span></td><td><b>3 video</b></td>
+            <td><span class="badge b-green">Re-shoot winner IT/ES</span> <span class="badge b-gray">VO</span></td>
+            <td><b>2 talent</b> (1 titolare + 1 backup)</td><td>Adattamento Native FR</td><td>Linguaggio BTP, devis, factures, zero rischio creativo</td>
+          </tr>
+          <tr>
+            <td><b>🇵🇱 Polonia</b></td><td><span class="badge b-test">Testing</span></td><td><b>3 video</b></td>
+            <td><span class="badge b-green">Re-shoot winner IT/ES</span> <span class="badge b-gray">VO</span></td>
+            <td><b>2 talent</b> (1 titolare + 1 backup)</td><td>Adattamento Native PL</td><td>Linguaggio budowa, faktury, Excel vs Pillar</td>
+          </tr>
+          <tr>
+            <td><b>🇪🇺 Expansion</b> <span style="color:var(--muted);font-size:12px">(DE·AT·GB·IE·GR·CZ·RO·FI)</span></td><td><span class="badge b-exp">Test → Scale</span></td><td><b>+3 → 8-10</b></td>
+            <td><span class="badge b-green">Start 3 re-shoot</span> → <span class="badge b-scale">Mix completo</span></td>
+            <td><b>2 → 3-4 talent</b> (T-30gg)</td><td>Native locale attivato a T-30gg</td><td>+6 paesi/quarter su piano condiviso con Pillar</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slot-rules">
+      <div class="slot-rule"><b>1 slot = 1 produzione in 1 lingua</b><span>Stesso script girato da 2 talent in 2 lingue = 2 slot. Formati 9:16 + 4:5 e micro-fix del Venerdì restano dentro lo stesso slot.</span></div>
+      <div class="slot-rule"><b>Riallocazione flessibile tra paesi</b><span>Se un mercato accelera o frena, spostiamo gli slot tra country a inizio mese senza penali e senza sprecare capacity.</span></div>
+      <div class="slot-rule"><b>Cut-off copy: Giovedì ore 12:00</b><span>Luca consegna gli script il Martedì 12:00. Pillar approva qui in piattaforma entro Giovedì 12:00 prima dello shooting.</span></div>
+    </div>
+  </div>
+
+  <!-- Documento di Produzione Interattivo -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>Documento di Produzione · Sprint W01 (Editabile)</h2>
+        <p>Clicca su un video per scrivere/modificare copy, hook, script e note regia, oppure cambia lo stato direttamente dalla tabella. Le modifiche si salvano automaticamente.</p>
+      </div>
+      <button class="hub-btn" onclick="resetDemo()" style="font-size:12px">Ripristina dati demo</button>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="chip on" data-c="ALL">Tutti i paesi</button>
+      <button class="chip" data-c="IT">🇮🇹 Italia</button>
+      <button class="chip" data-c="ES">🇪🇸 Spagna</button>
+      <button class="chip" data-c="FR">🇫🇷 Francia</button>
+      <button class="chip" data-c="PL">🇵🇱 Polonia</button>
+      <select class="inp" id="fFase" style="margin-left:auto">
+        <option value="ALL">Tutte le fasi</option>
+        <option value="TOF">TOF</option>
+        <option value="MOF">MOF</option>
+        <option value="BOF">BOF</option>
+        <option value="Re-shoot">Re-shoot Testing</option>
+      </select>
+      <select class="inp" id="fStato">
+        <option value="ALL">Tutti gli stati</option>
+        <option value="Bozza Copy">Bozza Copy</option>
+        <option value="Check Pillar">Check Pillar</option>
+        <option value="Approvato">Approvato</option>
+        <option value="In Shooting">In Shooting</option>
+        <option value="In Editing">In Editing</option>
+        <option value="Consegnato">Consegnato</option>
+      </select>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>ID</th><th>Paese</th><th>Fase</th><th>Titolo &amp; Angolo</th><th>Format</th><th>Talent</th><th>Anteprima Hook / Copy</th><th>Stato</th><th>Consegna</th><th>Azioni</th>
+          </tr>
+        </thead>
+        <tbody id="prodBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editor Copy / Documento Produzione -->
+<div class="modal-bg" id="modalBg" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="mTitle">Documento Video</h3>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:2px" id="mSub"></div>
+      </div>
+      <button class="hub-btn" onclick="closeModal()">Chiudi</button>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Codice Video</label><input class="inp" id="eId"></div>
+      <div class="field"><label>Paese</label>
+        <select class="inp" id="eCountry">
+          <option value="IT">🇮🇹 Italia</option><option value="ES">🇪🇸 Spagna</option>
+          <option value="FR">🇫🇷 Francia</option><option value="PL">🇵🇱 Polonia</option>
+          <option value="DE">🇩🇪 Germania</option><option value="GB">🇬🇧 UK</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Fase Funnel</label>
+        <select class="inp" id="eFase"><option>TOF</option><option>MOF</option><option>BOF</option><option>Re-shoot</option></select>
+      </div>
+      <div class="field"><label>Stato Produzione</label>
+        <select class="inp" id="eStato">
+          <option>Bozza Copy</option><option>Check Pillar</option><option>Approvato</option>
+          <option>In Shooting</option><option>In Editing</option><option>Consegnato</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Titolo &amp; Angolo Creativo</label><input class="inp" id="eTitolo"></div>
+      <div class="field"><label>Format &amp; Durata</label><input class="inp" id="eFormat" placeholder="es. Mini VSL 2m / Demo WhatsApp 45s"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Talent Assegnato</label><input class="inp" id="eTalent"></div>
+      <div class="field"><label>Data Consegna (Gio 18:00)</label><input class="inp" id="eDue" placeholder="es. Gio 15 Gen"></div>
+    </div>
+    <div class="field"><label>Hook (0-3 secondi)</label><input class="inp" id="eHook"></div>
+    <div class="field"><label>Script Completo (Copy &amp; Indicazioni Visive)</label><textarea class="inp" id="eScript" style="min-height:130px"></textarea></div>
+    <div class="field"><label>Primary Text / Headline Meta + Note Pillar</label><textarea class="inp" id="eNotes" style="min-height:70px"></textarea></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:14px">
+      <button class="hub-btn" id="btnDel" style="color:var(--hot);border-color:var(--hot)" onclick="deleteItem()">Elimina</button>
+      <div style="display:flex;gap:8px">
+        <button class="hub-btn" onclick="closeModal()">Annulla</button>
+        <button class="hub-btn primary" onclick="saveModal()">Salva nel Documento</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'pillar_prod_doc_v1';
+const FLAGS = {IT:'🇮🇹 IT', ES:'🇪🇸 ES', FR:'🇫🇷 FR', PL:'🇵🇱 PL', DE:'🇩🇪 DE', GB:'🇬🇧 GB'};
+const DEFAULT_ITEMS = [
+  {id:'IT-W01-01', country:'IT', fase:'TOF', titolo:'Dove finiscono i margini del cantiere?', format:'Mini VSL · 2m', talent:'Vito (IT)', stato:'Approvato', due:'Gio 15 Gen',
+    hook:'"A fine anno fatturi 2 milioni ma sul conto non restano i margini che ti aspettavi?"',
+    script:'[0-3s] Vito in cantiere con fogli e fatture in mano. Hook diretto sul margine perso.\n[3-25s] Spiega il caos tra Excel, DDT persi e vocali sparsi degli operai.\n[25-60s] Mostra un vocale mandato su WhatsApp a Pillar che aggiorna in tempo reale il margine del cantiere.\n[60-90s] Caso reale impresa edile + CTA demo gratuita 15 min.',
+    notes:'Primary text: Scopri il margine reale di ogni cantiere senza toccare un Excel. Prenota la demo.'},
+  {id:'IT-W01-02', country:'IT', fase:'TOF', titolo:'Scontrini & SAL persi nel furgone', format:'Volto diretto · 45s', talent:'Marco R. (IT)', stato:'Check Pillar', due:'Gio 15 Gen',
+    hook:'"Quanti soldi hai regalato quest anno per un DDT o uno scontrino rimasto sul cruscotto?"',
+    script:'[0-3s] Inquadratura cruscotto furgone pieno di ricevute.\n[3-20s] Il problema del recupero costi a fine mese.\n[20-40s] Foto su WhatsApp → Pillar la legge con AI e la assegna al cantiere giusto.\n[40-45s] CTA prenota demo.',
+    notes:'Verificare con team Pillar se citare integrazione fatturazione elettronica.'},
+  {id:'IT-W01-03', country:'IT', fase:'MOF', titolo:'Demo WhatsApp dal cantiere live', format:'Screen + UGC · 40s', talent:'Vito (IT)', stato:'In Shooting', due:'Gio 15 Gen',
+    hook:'"Guarda cosa succede quando il mio capocantiere manda un vocale di 10 secondi su WhatsApp."',
+    script:'[0-10s] Vocale reale in cantiere: 4 ore scavo + 3 sacchi cemento cantiere Via Roma.\n[10-30s] Split screen dashboard Pillar che aggiorna ore, materiali e margine.\n[30-40s] Zero app nuove per gli operai. CTA demo.',
+    notes:'Usare screen recording UI Italia aggiornata Dicembre.'},
+  {id:'IT-W01-04', country:'IT', fase:'MOF', titolo:'Excel vs Pillar: 4 ore a settimana risparmiate', format:'Confronto split · 35s', talent:'Roberto B. (IT)', stato:'In Editing', due:'Gio 15 Gen',
+    hook:'"Prima passavo il sabato mattina su Excel a rincorrere le ore degli operai."',
+    script:'[0-15s] Split screen sabato mattina su Excel vs dashboard pronta in 2 click.\n[15-35s] Focus su controllo cantiere in tempo reale e serenità del titolare.',
+    notes:'Sottotitoli gialli ad alto contrasto.'},
+  {id:'IT-W01-05', country:'IT', fase:'BOF', titolo:'I miei operai non useranno mai un software', format:'Anti-obiezione · 20s', talent:'Vito (IT)', stato:'Consegnato', due:'Gio 15 Gen',
+    hook:'"Pensi che i tuoi operai non scaricheranno mai un altra app? Hai ragione."',
+    script:'[0-10s] Infatti con Pillar non devono scaricare nulla: usano già WhatsApp ogni giorno.\n[10-20s] Foto, vocale, fatto. Prenota la demo di 15 minuti.',
+    notes:'Pronto in Drive: 2026-W01_IT_BOF_Vito_ObiezioneOperai_9x16.mp4'},
+  {id:'ES-W01-01', country:'ES', fase:'TOF', titolo:'¿Sabes cuánto ganas en cada obra hoy?', format:'Mini VSL · 1m45s', talent:'Carlos M. (ES)', stato:'Approvato', due:'Gio 15 Gen',
+    hook:'"Facturas más que nunca, pero al cerrar la obra el margen ha desaparecido."',
+    script:'[0-3s] Carlos in ufficio/obra. Hook diretto sul margine reale di obra.\n[3-30s] Caos albaranes, facturas y hojas de cálculo.\n[30-70s] Demo WhatsApp Pillar in spagnolo + controllo costi live.\n[70-105s] CTA demo gratuita.',
+    notes:'Revisione madrelingua ES completata (termini: obra, albarán, margen).'},
+  {id:'ES-W01-02', country:'ES', fase:'MOF', titolo:'Albaranes por WhatsApp en 5 segundos', format:'Demo UGC · 40s', talent:'Elena G. (ES)', stato:'Check Pillar', due:'Gio 15 Gen',
+    hook:'"Una foto del albarán por WhatsApp y el coste ya está imputado a la obra."',
+    script:'[0-15s] Elena scatta foto a un albarán e la invia su WhatsApp.\n[15-35s] Mostra la schermata Pillar ES con il costo registrato automaticamente.\n[35-40s] CTA demo.',
+    notes:'In attesa ok Pillar Spagna entro Giovedì 12:00.'},
+  {id:'ES-W01-03', country:'ES', fase:'BOF', titolo:'Sin curvas de aprendizaje para tu equipo', format:'Anti-obiezione · 22s', talent:'Carlos M. (ES)', stato:'In Shooting', due:'Gio 15 Gen',
+    hook:'"¿Tus jefes de obra odian los programas complicados? Pillar funciona dentro de WhatsApp."',
+    script:'[0-22s] Smonta l obiezione tecnica in 20 secondi netti. CTA diretta demo.',
+    notes:'Formato 9:16 + 4:5 con sottotitoli ES.'},
+  {id:'FR-W01-01', country:'FR', fase:'Re-shoot', titolo:'Re-shoot Winner IT · Où part la marge du chantier?', format:'Re-shoot · 40s', talent:'Laurent D. (FR)', stato:'Approvato', due:'Gio 15 Gen',
+    hook:'"Tu sais vraiment combien te rapporte ton chantier avant la fin du mois ?"',
+    script:'Adattamento 1:1 della top ad italiana (761K reach) con gergo BTP locale (devis, factures, suivi de chantier) e UI Pillar in francese.',
+    notes:'Testing Francia: 3 re-shoot/sett dei top winner IT/ES.'},
+  {id:'FR-W01-02', country:'FR', fase:'Re-shoot', titolo:'Re-shoot Winner IT · Factures & WhatsApp', format:'Re-shoot · 35s', talent:'Philippe L. (FR)', stato:'Check Pillar', due:'Gio 15 Gen',
+    hook:'"Fini les factures perdues dans le camion : une photo WhatsApp et c est classé."',
+    script:'Stesso ritmo e inquadrature del winner IT scontrini/SAL, localizzato BTP Francia.',
+    notes:'Check native FR ok · in attesa approvazione finale Pillar.'},
+  {id:'PL-W01-01', country:'PL', fase:'Re-shoot', titolo:'Re-shoot Winner IT · Gdzie znikają pieniądze z budowy?', format:'Re-shoot · 40s', talent:'Marek K. (PL)', stato:'In Shooting', due:'Gio 15 Gen',
+    hook:'"Wiesz dokładnie, ile zarabiasz na każdej budowie, zanim wystawisz fakturę końcową?"',
+    script:'Adattamento 1:1 del top winner Italia con terminologia edile polacca (budowa, faktury, marża, Excel) + UI Pillar PL.',
+    notes:'Talent Marek già contrattualizzato e in calendario shooting.'},
+  {id:'PL-W01-02', country:'PL', fase:'Re-shoot', titolo:'Re-shoot Winner ES · Zero Excel, tylko WhatsApp', format:'Re-shoot · 30s', talent:'Tomasz W. (PL)', stato:'Bozza Copy', due:'Gio 22 Gen',
+    hook:'"Twoi pracownicy nie potrzebują kolejnej aplikacji. Wystarczy WhatsApp, którego już używają."',
+    script:'Bozza copy pronta per revisione madrelingua PL lunedì, consegna a Pillar Martedì 12:00.',
+    notes:'Sprint W02 in preparazione parallela.'}
+];
+
+let items = [];
+let curCountry = 'ALL';
+let editIdx = -1;
+
+function load(){
+  try{ const raw = localStorage.getItem(KEY); items = raw ? JSON.parse(raw) : structuredClone(DEFAULT_ITEMS); }
+  catch(e){ items = structuredClone(DEFAULT_ITEMS); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(items)); }catch(e){} }
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 2200);
+}
+function stClass(s){
+  return {'Bozza Copy':'st-bozza','Check Pillar':'st-check','Approvato':'st-approvato','In Shooting':'st-shooting','In Editing':'st-editing','Consegnato':'st-consegnato'}[s] || 'st-bozza';
+}
+function faseBadge(f){
+  if(f==='TOF') return '<span class="badge b-scale">TOF</span>';
+  if(f==='MOF') return '<span class="badge b-gray">MOF</span>';
+  if(f==='BOF') return '<span class="badge b-exp">BOF</span>';
+  return '<span class="badge b-green">Re-shoot</span>';
+}
+
+function render(){
+  const fFase = document.getElementById('fFase').value;
+  const fStato = document.getElementById('fStato').value;
+  const filtered = items.map((it, idx)=>({...it, _idx:idx})).filter(it=>{
+    if(curCountry!=='ALL' && it.country!==curCountry) return false;
+    if(fFase!=='ALL' && it.fase!==fFase) return false;
+    if(fStato!=='ALL' && it.stato!==fStato) return false;
+    return true;
+  });
+
+  const tot = items.length;
+  const checkN = items.filter(x=>x.stato==='Check Pillar').length;
+  const appN = items.filter(x=>['Approvato','In Shooting','In Editing','Consegnato'].includes(x.stato)).length;
+  const doneN = items.filter(x=>x.stato==='Consegnato').length;
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi accent"><b>${tot}</b><span>Brief attivi nel documento</span></div>
+    <div class="kpi warn"><b>${checkN}</b><span>In attesa Check Pillar (cut-off Gio 12:00)</span></div>
+    <div class="kpi"><b>${appN}</b><span>Approvati / in produzione</span></div>
+    <div class="kpi green"><b>${doneN}</b><span>Consegnati pronti per Ads Manager</span></div>
+  `;
+
+  const tbody = document.getElementById('prodBody');
+  tbody.innerHTML = filtered.map(it => `
+    <tr>
+      <td><b style="font-variant-numeric:tabular-nums;white-space:nowrap">${it.id}</b></td>
+      <td style="white-space:nowrap">${FLAGS[it.country]||it.country}</td>
+      <td>${faseBadge(it.fase)}</td>
+      <td><b>${it.titolo}</b></td>
+      <td style="white-space:nowrap;color:var(--muted)">${it.format}</td>
+      <td style="white-space:nowrap">${it.talent}</td>
+      <td><div class="copy-preview" title="${(it.hook||'').replace(/"/g,'&quot;')}">${it.hook||'Nessun hook inserito'}</div></td>
+      <td>
+        <select class="st-select ${stClass(it.stato)}" onchange="changeStato(${it._idx}, this.value)">
+          ${['Bozza Copy','Check Pillar','Approvato','In Shooting','In Editing','Consegnato'].map(s=>`<option ${s===it.stato?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td style="white-space:nowrap;font-size:12.5px;color:var(--muted)">${it.due}</td>
+      <td><button class="hub-btn" style="padding:4px 10px;font-size:12px" onclick="openEdit(${it._idx})">Apri Copy</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px">Nessun video corrisponde ai filtri selezionati.</td></tr>';
+}
+
+function changeStato(idx, val){
+  items[idx].stato = val; save(); render(); toast('Stato aggiornato: ' + items[idx].id + ' → ' + val);
+}
+function openEdit(idx){
+  editIdx = idx;
+  const it = items[idx];
+  document.getElementById('mTitle').textContent = it.id + ' · ' + it.titolo;
+  document.getElementById('mSub').textContent = 'Modifica script, hook, primary text e stato direttamente nel documento condiviso.';
+  document.getElementById('eId').value = it.id;
+  document.getElementById('eCountry').value = it.country;
+  document.getElementById('eFase').value = it.fase;
+  document.getElementById('eStato').value = it.stato;
+  document.getElementById('eTitolo').value = it.titolo;
+  document.getElementById('eFormat').value = it.format;
+  document.getElementById('eTalent').value = it.talent;
+  document.getElementById('eDue').value = it.due;
+  document.getElementById('eHook').value = it.hook || '';
+  document.getElementById('eScript').value = it.script || '';
+  document.getElementById('eNotes').value = it.notes || '';
+  document.getElementById('btnDel').hidden = false;
+  document.getElementById('modalBg').hidden = false;
+}
+function openNewModal(){
+  editIdx = -1;
+  document.getElementById('mTitle').textContent = 'Nuovo Video / Brief nel Documento';
+  document.getElementById('mSub').textContent = 'Aggiungi un nuovo slot video con copy e assegnazione talent.';
+  document.getElementById('eId').value = 'IT-W02-0' + (items.length+1);
+  document.getElementById('eCountry').value = curCountry==='ALL'?'IT':curCountry;
+  document.getElementById('eFase').value = 'TOF';
+  document.getElementById('eStato').value = 'Bozza Copy';
+  document.getElementById('eTitolo').value = '';
+  document.getElementById('eFormat').value = 'Volto diretto · 45s';
+  document.getElementById('eTalent').value = 'Vito (IT)';
+  document.getElementById('eDue').value = 'Gio 22 Gen';
+  document.getElementById('eHook').value = '';
+  document.getElementById('eScript').value = '';
+  document.getElementById('eNotes').value = '';
+  document.getElementById('btnDel').hidden = true;
+  document.getElementById('modalBg').hidden = false;
+}
+function closeModal(){ document.getElementById('modalBg').hidden = true; }
+function saveModal(){
+  const obj = {
+    id: document.getElementById('eId').value.trim() || 'NEW-01',
+    country: document.getElementById('eCountry').value,
+    fase: document.getElementById('eFase').value,
+    stato: document.getElementById('eStato').value,
+    titolo: document.getElementById('eTitolo').value.trim() || 'Nuovo brief video',
+    format: document.getElementById('eFormat').value.trim(),
+    talent: document.getElementById('eTalent').value.trim(),
+    due: document.getElementById('eDue').value.trim(),
+    hook: document.getElementById('eHook').value.trim(),
+    script: document.getElementById('eScript').value.trim(),
+    notes: document.getElementById('eNotes').value.trim(),
+  };
+  if(editIdx >= 0) items[editIdx] = obj; else items.unshift(obj);
+  save(); closeModal(); render(); toast('Documento salvato: ' + obj.id);
+}
+function deleteItem(){
+  if(editIdx >= 0){ items.splice(editIdx, 1); save(); closeModal(); render(); toast('Video rimosso'); }
+}
+function resetDemo(){
+  items = structuredClone(DEFAULT_ITEMS); save(); render(); toast('Dati demo ripristinati');
+}
+function exportCSV(){
+  const cols = ['id','country','fase','titolo','format','talent','stato','due','hook','script','notes'];
+  const lines = [cols.join(',')].concat(items.map(it=>cols.map(c=>'"'+String(it[c]||'').replace(/"/g,'""').replace(/\n/g,' ')+'"').join(',')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/csv;charset=utf-8;'}));
+  a.download = 'pillar-documento-produzione.csv'; a.click();
+}
+
+document.querySelectorAll('#filters .chip').forEach(btn=>btn.addEventListener('click', ()=>{
+  document.querySelectorAll('#filters .chip').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on'); curCountry = btn.dataset.c; render();
+}));
+document.getElementById('fFase').addEventListener('change', render);
+document.getElementById('fStato').addEventListener('change', render);
+load(); render();
+</script>
+</body>
+</html>
