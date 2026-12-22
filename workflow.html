@@ -58,7 +58,7 @@
 <nav class="hub-nav" aria-label="Navigazione piattaforma Pillar">
   <div class="hub-nav-inner">
     <a class="hub-brand" href="index.html"><span class="dot-nam">NAM</span> × Pillar · Creative Hub</a>
-    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar <span class="pill-n">3.944</span></a><a class="hub-tab" href="produzione.html">Produzione & Slot <span class="pill-n">Copy</span></a><a class="hub-tab active" href="workflow.html">Workflow Mese/Mese <span class="pill-n">12 Paesi</span></a><a class="hub-tab" href="talent.html">Talent & Casting <span class="pill-n">15</span></a><a class="hub-tab" href="governance.html">Governance & SLA <span class="pill-n">7gg</span></a></div>
+    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar <span class="pill-n">3.944</span></a><a class="hub-tab" href="produzione.html">Produzione & Slot <span class="pill-n">Copy</span></a><a class="hub-tab active" href="workflow.html">Workflow Mese/Mese <span class="pill-n">12 Paesi</span></a><a class="hub-tab" href="talent.html">Talent & Casting <span class="pill-n">16</span></a><a class="hub-tab" href="governance.html">Governance & SLA <span class="pill-n">7gg</span></a></div>
     <div class="hub-right">
       <button class="hub-btn" type="button" onclick="(function(){const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('pillar_theme',d)}catch(e){}})()">Tema</button>
     </div>
@@ -72,7 +72,7 @@
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="hub-btn" onclick="applyPreset('base')">Piano Base (1.500 video)</button>
-      <button class="hub-btn" onclick="applyPreset('fast')">Accelerazione Q2</button>
+      <button class="hub-btn" onclick="applyPreset('fast')">Expansion 12 Paesi (Slide 15)</button>
       <button class="hub-btn" onclick="applyPreset('q1')">Solo 4 Paesi Q1</button>
     </div>
   </div>
@@ -155,7 +155,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY = 'pillar_wf_plan_v1';
+const KEY = 'pillar_wf_plan_v2';
 const MONTHS = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
 const COUNTRIES = [
   {code:'IT', name:'🇮🇹 Italia'}, {code:'ES', name:'🇪🇸 Spagna'},
@@ -169,19 +169,19 @@ const COUNTRIES = [
 const PRESETS = {
   base: {
     IT:[2,2,2,2,2,2,2,2,2,2,2,2], ES:[2,2,2,2,2,2,2,2,2,2,2,2],
+    FR:[1,1,1,1,1,1,1,1,1,1,1,1], PL:[1,1,1,1,1,1,1,1,1,1,1,1],
+    DE:[0,0,0,0,0,0,1,1,1,1,1,1], AT:[0,0,0,0,0,0,0,0,0,1,1,1],
+    GB:[0,0,0,0,0,0,1,1,1,1,1,1], IE:[0,0,0,0,0,0,0,0,0,1,1,1],
+    GR:[0,0,0,0,0,0,0,0,0,0,0,0], CZ:[0,0,0,0,0,0,0,0,0,0,0,0],
+    RO:[0,0,0,0,0,0,0,0,0,0,0,0], FI:[0,0,0,0,0,0,0,0,0,0,0,0],
+  },
+  fast: {
+    IT:[2,2,2,2,2,2,2,2,2,2,2,2], ES:[2,2,2,2,2,2,2,2,2,2,2,2],
     FR:[1,1,1,2,2,2,2,2,2,2,2,2], PL:[1,1,1,2,2,2,2,2,2,2,2,2],
     DE:[0,0,0,1,1,1,2,2,2,2,2,2], AT:[0,0,0,1,1,1,1,1,1,2,2,2],
     GB:[0,0,0,1,1,1,2,2,2,2,2,2], IE:[0,0,0,1,1,1,1,1,1,2,2,2],
     GR:[0,0,0,1,1,1,1,1,1,1,1,1], CZ:[0,0,0,1,1,1,1,1,1,1,1,1],
     RO:[0,0,0,0,0,0,1,1,1,1,1,1], FI:[0,0,0,0,0,0,1,1,1,1,1,1],
-  },
-  fast: {
-    IT:[2,2,2,2,2,2,2,2,2,2,2,2], ES:[2,2,2,2,2,2,2,2,2,2,2,2],
-    FR:[1,1,2,2,2,2,2,2,2,2,2,2], PL:[1,1,2,2,2,2,2,2,2,2,2,2],
-    DE:[0,1,1,2,2,2,2,2,2,2,2,2], AT:[0,0,1,1,2,2,2,2,2,2,2,2],
-    GB:[0,1,1,2,2,2,2,2,2,2,2,2], IE:[0,0,1,1,1,2,2,2,2,2,2,2],
-    GR:[0,0,0,1,1,1,2,2,2,2,2,2], CZ:[0,0,0,1,1,1,1,1,1,2,2,2],
-    RO:[0,0,0,0,1,1,1,1,2,2,2,2], FI:[0,0,0,0,1,1,1,1,1,1,2,2],
   },
   q1: {
     IT:[2,2,2,2,2,2,2,2,2,2,2,2], ES:[2,2,2,2,2,2,2,2,2,2,2,2],

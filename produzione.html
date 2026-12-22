@@ -32,7 +32,7 @@
 <nav class="hub-nav" aria-label="Navigazione piattaforma Pillar">
   <div class="hub-nav-inner">
     <a class="hub-brand" href="index.html"><span class="dot-nam">NAM</span> × Pillar · Creative Hub</a>
-    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar <span class="pill-n">3.944</span></a><a class="hub-tab active" href="produzione.html">Produzione & Slot <span class="pill-n">Copy</span></a><a class="hub-tab" href="workflow.html">Workflow Mese/Mese <span class="pill-n">12 Paesi</span></a><a class="hub-tab" href="talent.html">Talent & Casting <span class="pill-n">15</span></a><a class="hub-tab" href="governance.html">Governance & SLA <span class="pill-n">7gg</span></a></div>
+    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar <span class="pill-n">3.944</span></a><a class="hub-tab active" href="produzione.html">Produzione & Slot <span class="pill-n">Copy</span></a><a class="hub-tab" href="workflow.html">Workflow Mese/Mese <span class="pill-n">12 Paesi</span></a><a class="hub-tab" href="talent.html">Talent & Casting <span class="pill-n">16</span></a><a class="hub-tab" href="governance.html">Governance & SLA <span class="pill-n">7gg</span></a></div>
     <div class="hub-right">
       <button class="hub-btn" type="button" onclick="(function(){const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('pillar_theme',d)}catch(e){}})()">Tema</button>
     </div>
@@ -205,14 +205,14 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY = 'pillar_prod_doc_v1';
+const KEY = 'pillar_prod_doc_v2';
 const FLAGS = {IT:'🇮🇹 IT', ES:'🇪🇸 ES', FR:'🇫🇷 FR', PL:'🇵🇱 PL', DE:'🇩🇪 DE', GB:'🇬🇧 GB'};
 const DEFAULT_ITEMS = [
   {id:'IT-W01-01', country:'IT', fase:'TOF', titolo:'Dove finiscono i margini del cantiere?', format:'Mini VSL · 2m', talent:'Vito (IT)', stato:'Approvato', due:'Gio 15 Gen',
     hook:'"A fine anno fatturi 2 milioni ma sul conto non restano i margini che ti aspettavi?"',
     script:'[0-3s] Vito in cantiere con fogli e fatture in mano. Hook diretto sul margine perso.\n[3-25s] Spiega il caos tra Excel, DDT persi e vocali sparsi degli operai.\n[25-60s] Mostra un vocale mandato su WhatsApp a Pillar che aggiorna in tempo reale il margine del cantiere.\n[60-90s] Caso reale impresa edile + CTA demo gratuita 15 min.',
     notes:'Primary text: Scopri il margine reale di ogni cantiere senza toccare un Excel. Prenota la demo.'},
-  {id:'IT-W01-02', country:'IT', fase:'TOF', titolo:'Scontrini & SAL persi nel furgone', format:'Volto diretto · 45s', talent:'Marco R. (IT)', stato:'Check Pillar', due:'Gio 15 Gen',
+  {id:'IT-W01-02', country:'IT', fase:'TOF', titolo:'Scontrini & SAL persi nel furgone', format:'Volto diretto · 45s', talent:'Paolo Zanone (IT)', stato:'Check Pillar', due:'Gio 15 Gen',
     hook:'"Quanti soldi hai regalato quest anno per un DDT o uno scontrino rimasto sul cruscotto?"',
     script:'[0-3s] Inquadratura cruscotto furgone pieno di ricevute.\n[3-20s] Il problema del recupero costi a fine mese.\n[20-40s] Foto su WhatsApp → Pillar la legge con AI e la assegna al cantiere giusto.\n[40-45s] CTA prenota demo.',
     notes:'Verificare con team Pillar se citare integrazione fatturazione elettronica.'},
@@ -220,7 +220,7 @@ const DEFAULT_ITEMS = [
     hook:'"Guarda cosa succede quando il mio capocantiere manda un vocale di 10 secondi su WhatsApp."',
     script:'[0-10s] Vocale reale in cantiere: 4 ore scavo + 3 sacchi cemento cantiere Via Roma.\n[10-30s] Split screen dashboard Pillar che aggiorna ore, materiali e margine.\n[30-40s] Zero app nuove per gli operai. CTA demo.',
     notes:'Usare screen recording UI Italia aggiornata Dicembre.'},
-  {id:'IT-W01-04', country:'IT', fase:'MOF', titolo:'Excel vs Pillar: 4 ore a settimana risparmiate', format:'Confronto split · 35s', talent:'Roberto B. (IT)', stato:'In Editing', due:'Gio 15 Gen',
+  {id:'IT-W01-04', country:'IT', fase:'MOF', titolo:'Excel vs Pillar: 4 ore a settimana risparmiate', format:'Confronto split · 35s', talent:'Matteo Zecca (IT)', stato:'In Editing', due:'Gio 15 Gen',
     hook:'"Prima passavo il sabato mattina su Excel a rincorrere le ore degli operai."',
     script:'[0-15s] Split screen sabato mattina su Excel vs dashboard pronta in 2 click.\n[15-35s] Focus su controllo cantiere in tempo reale e serenità del titolare.',
     notes:'Sottotitoli gialli ad alto contrasto.'},
@@ -228,31 +228,31 @@ const DEFAULT_ITEMS = [
     hook:'"Pensi che i tuoi operai non scaricheranno mai un altra app? Hai ragione."',
     script:'[0-10s] Infatti con Pillar non devono scaricare nulla: usano già WhatsApp ogni giorno.\n[10-20s] Foto, vocale, fatto. Prenota la demo di 15 minuti.',
     notes:'Pronto in Drive: 2026-W01_IT_BOF_Vito_ObiezioneOperai_9x16.mp4'},
-  {id:'ES-W01-01', country:'ES', fase:'TOF', titolo:'¿Sabes cuánto ganas en cada obra hoy?', format:'Mini VSL · 1m45s', talent:'Carlos M. (ES)', stato:'Approvato', due:'Gio 15 Gen',
+  {id:'ES-W01-01', country:'ES', fase:'TOF', titolo:'¿Sabes cuánto ganas en cada obra hoy?', format:'Mini VSL · 1m45s', talent:'Hamlet Santana (ES)', stato:'Approvato', due:'Gio 15 Gen',
     hook:'"Facturas más que nunca, pero al cerrar la obra el margen ha desaparecido."',
     script:'[0-3s] Carlos in ufficio/obra. Hook diretto sul margine reale di obra.\n[3-30s] Caos albaranes, facturas y hojas de cálculo.\n[30-70s] Demo WhatsApp Pillar in spagnolo + controllo costi live.\n[70-105s] CTA demo gratuita.',
     notes:'Revisione madrelingua ES completata (termini: obra, albarán, margen).'},
-  {id:'ES-W01-02', country:'ES', fase:'MOF', titolo:'Albaranes por WhatsApp en 5 segundos', format:'Demo UGC · 40s', talent:'Elena G. (ES)', stato:'Check Pillar', due:'Gio 15 Gen',
+  {id:'ES-W01-02', country:'ES', fase:'MOF', titolo:'Albaranes por WhatsApp en 5 segundos', format:'Demo UGC · 40s', talent:'Alejandra (ES)', stato:'Check Pillar', due:'Gio 15 Gen',
     hook:'"Una foto del albarán por WhatsApp y el coste ya está imputado a la obra."',
     script:'[0-15s] Elena scatta foto a un albarán e la invia su WhatsApp.\n[15-35s] Mostra la schermata Pillar ES con il costo registrato automaticamente.\n[35-40s] CTA demo.',
     notes:'In attesa ok Pillar Spagna entro Giovedì 12:00.'},
-  {id:'ES-W01-03', country:'ES', fase:'BOF', titolo:'Sin curvas de aprendizaje para tu equipo', format:'Anti-obiezione · 22s', talent:'Carlos M. (ES)', stato:'In Shooting', due:'Gio 15 Gen',
+  {id:'ES-W01-03', country:'ES', fase:'BOF', titolo:'Sin curvas de aprendizaje para tu equipo', format:'Anti-obiezione · 22s', talent:'Hamlet Santana (ES)', stato:'In Shooting', due:'Gio 15 Gen',
     hook:'"¿Tus jefes de obra odian los programas complicados? Pillar funciona dentro de WhatsApp."',
     script:'[0-22s] Smonta l obiezione tecnica in 20 secondi netti. CTA diretta demo.',
     notes:'Formato 9:16 + 4:5 con sottotitoli ES.'},
-  {id:'FR-W01-01', country:'FR', fase:'Re-shoot', titolo:'Re-shoot Winner IT · Où part la marge du chantier?', format:'Re-shoot · 40s', talent:'Laurent D. (FR)', stato:'Approvato', due:'Gio 15 Gen',
+  {id:'FR-W01-01', country:'FR', fase:'Re-shoot', titolo:'Re-shoot Winner IT · Où part la marge du chantier?', format:'Re-shoot · 40s', talent:'Claire (FR)', stato:'Approvato', due:'Gio 15 Gen',
     hook:'"Tu sais vraiment combien te rapporte ton chantier avant la fin du mois ?"',
     script:'Adattamento 1:1 della top ad italiana (761K reach) con gergo BTP locale (devis, factures, suivi de chantier) e UI Pillar in francese.',
     notes:'Testing Francia: 3 re-shoot/sett dei top winner IT/ES.'},
-  {id:'FR-W01-02', country:'FR', fase:'Re-shoot', titolo:'Re-shoot Winner IT · Factures & WhatsApp', format:'Re-shoot · 35s', talent:'Philippe L. (FR)', stato:'Check Pillar', due:'Gio 15 Gen',
+  {id:'FR-W01-02', country:'FR', fase:'Re-shoot', titolo:'Re-shoot Winner IT · Factures & WhatsApp', format:'Re-shoot · 35s', talent:'Claire (FR · backup T-30)', stato:'Check Pillar', due:'Gio 15 Gen',
     hook:'"Fini les factures perdues dans le camion : une photo WhatsApp et c est classé."',
     script:'Stesso ritmo e inquadrature del winner IT scontrini/SAL, localizzato BTP Francia.',
     notes:'Check native FR ok · in attesa approvazione finale Pillar.'},
-  {id:'PL-W01-01', country:'PL', fase:'Re-shoot', titolo:'Re-shoot Winner IT · Gdzie znikają pieniądze z budowy?', format:'Re-shoot · 40s', talent:'Marek K. (PL)', stato:'In Shooting', due:'Gio 15 Gen',
+  {id:'PL-W01-01', country:'PL', fase:'Re-shoot', titolo:'Re-shoot Winner IT · Gdzie znikają pieniądze z budowy?', format:'Re-shoot · 40s', talent:'Casting PL (T-30)', stato:'In Shooting', due:'Gio 15 Gen',
     hook:'"Wiesz dokładnie, ile zarabiasz na każdej budowie, zanim wystawisz fakturę końcową?"',
     script:'Adattamento 1:1 del top winner Italia con terminologia edile polacca (budowa, faktury, marża, Excel) + UI Pillar PL.',
     notes:'Talent Marek già contrattualizzato e in calendario shooting.'},
-  {id:'PL-W01-02', country:'PL', fase:'Re-shoot', titolo:'Re-shoot Winner ES · Zero Excel, tylko WhatsApp', format:'Re-shoot · 30s', talent:'Tomasz W. (PL)', stato:'Bozza Copy', due:'Gio 22 Gen',
+  {id:'PL-W01-02', country:'PL', fase:'Re-shoot', titolo:'Re-shoot Winner ES · Zero Excel, tylko WhatsApp', format:'Re-shoot · 30s', talent:'Casting PL (T-30)', stato:'Bozza Copy', due:'Gio 22 Gen',
     hook:'"Twoi pracownicy nie potrzebują kolejnej aplikacji. Wystarczy WhatsApp, którego już używają."',
     script:'Bozza copy pronta per revisione madrelingua PL lunedì, consegna a Pillar Martedì 12:00.',
     notes:'Sprint W02 in preparazione parallela.'}
