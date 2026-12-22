@@ -57,10 +57,10 @@
 <body class="hub-page">
 <nav class="hub-nav" aria-label="Navigazione piattaforma Pillar">
   <div class="hub-nav-inner">
-    <a class="hub-brand" href="index.html"><span class="dot-nam">NAM</span> × Pillar · Creative Hub</a>
-    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar <span class="pill-n">3.944</span></a><a class="hub-tab" href="produzione.html">Produzione & Slot <span class="pill-n">Copy</span></a><a class="hub-tab active" href="workflow.html">Workflow Mese/Mese <span class="pill-n">12 Paesi</span></a><a class="hub-tab" href="talent.html">Talent & Casting <span class="pill-n">16</span></a><a class="hub-tab" href="governance.html">Governance & SLA <span class="pill-n">7gg</span></a></div>
+    <a class="hub-brand" href="index.html"><span class="dot-nam">NAM</span> × Pillar</a>
+    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar</a><a class="hub-tab" href="produzione.html">Produzione</a><a class="hub-tab active" href="workflow.html">Workflow</a><a class="hub-tab" href="talent.html">Talent</a><a class="hub-tab" href="governance.html">Governance</a></div>
     <div class="hub-right">
-      <button class="hub-btn" type="button" onclick="(function(){const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('pillar_theme',d)}catch(e){}})()">Tema</button>
+      <button class="hub-btn" title="Cambia tema" type="button" onclick="(function(){const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('pillar_theme',d)}catch(e){}})()">◐</button>
     </div>
   </div>
 </nav>
@@ -71,9 +71,8 @@
       <div class="sub">Piano <b>modulabile mese per mese</b> su tutti i 12 paesi: clicca su qualsiasi cella per spostare un paese tra Off, Testing (3/sett) e Scaling (9/sett) e ricalcolare subito volumi, talent e budget annuale.</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="hub-btn" onclick="applyPreset('base')">Piano Base (1.500 video)</button>
-      <button class="hub-btn" onclick="applyPreset('fast')">Expansion 12 Paesi (Slide 15)</button>
-      <button class="hub-btn" onclick="applyPreset('q1')">Solo 4 Paesi Q1</button>
+      <button class="hub-btn" onclick="applyPreset('base')">Contratto Base (1.500 video)</button>
+      <button class="hub-btn" onclick="applyPreset('fast')">Espansione 12 Paesi</button>
     </div>
   </div>
 
@@ -233,10 +232,10 @@ function render(){
       wkByMonth[m] += wv;
       talByMonth[m] += tl;
       rowYear += Math.round(wv * 4.33);
-      let pill = '<span class="m-pill m-off">Off<small>0/sett</small></span>';
-      if(v===2) pill = '<span class="m-pill m-scale">SCALE<small>9/sett</small></span>';
-      else if(v===1) pill = '<span class="m-pill m-test">TEST<small>3/sett</small></span>';
-      else if(firstActive === m+1) pill = '<span class="m-pill m-cast">T-30<small>Casting</small></span>';
+      let pill = '<span class="m-pill m-off">·</span>';
+      if(v===2) pill = '<span class="m-pill m-scale">SCALE</span>';
+      else if(v===1) pill = '<span class="m-pill m-test">TEST</span>';
+      else if(firstActive === m+1) pill = '<span class="m-pill m-cast">T-30</span>';
       body += `<td class="m-cell" onclick="toggleCell('${c.code}', ${m})" title="Clicca per cambiare fase">${pill}</td>`;
     });
     body += `<td style="text-align:right;font-weight:800;font-variant-numeric:tabular-nums">${rowYear}</td></tr>`;
@@ -264,7 +263,6 @@ function render(){
   document.getElementById('wfKpis').innerHTML = `
     <div class="kpi accent"><b>${totalYear.toLocaleString('it-IT')}</b><span>Video stimati/anno (contratto base: 1.500)</span></div>
     <div class="kpi"><b>${wkByMonth[0]} → ${peakWk}</b><span>Video / settimana (da Gennaio a picco)</span></div>
-    <div class="kpi green"><b>${activeCountries} / 12</b><span>Paesi attivi nell'anno</span></div>
     <div class="kpi"><b>${peakTal}</b><span>Talent attivi a regime (con backup)</span></div>
   `;
 

@@ -31,10 +31,10 @@
 <body class="hub-page">
 <nav class="hub-nav" aria-label="Navigazione piattaforma Pillar">
   <div class="hub-nav-inner">
-    <a class="hub-brand" href="index.html"><span class="dot-nam">NAM</span> × Pillar · Creative Hub</a>
-    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar <span class="pill-n">3.944</span></a><a class="hub-tab active" href="produzione.html">Produzione & Slot <span class="pill-n">Copy</span></a><a class="hub-tab" href="workflow.html">Workflow Mese/Mese <span class="pill-n">12 Paesi</span></a><a class="hub-tab" href="talent.html">Talent & Casting <span class="pill-n">16</span></a><a class="hub-tab" href="governance.html">Governance & SLA <span class="pill-n">7gg</span></a></div>
+    <a class="hub-brand" href="index.html"><span class="dot-nam">NAM</span> × Pillar</a>
+    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar</a><a class="hub-tab active" href="produzione.html">Produzione</a><a class="hub-tab" href="workflow.html">Workflow</a><a class="hub-tab" href="talent.html">Talent</a><a class="hub-tab" href="governance.html">Governance</a></div>
     <div class="hub-right">
-      <button class="hub-btn" type="button" onclick="(function(){const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('pillar_theme',d)}catch(e){}})()">Tema</button>
+      <button class="hub-btn" title="Cambia tema" type="button" onclick="(function(){const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('pillar_theme',d)}catch(e){}})()">◐</button>
     </div>
   </div>
 </nav>
@@ -50,7 +50,6 @@
     </div>
   </div>
 
-  <div class="kpis" id="kpis"></div>
 
   <!-- Matrice Country & Slot -->
   <div class="card">
@@ -97,11 +96,7 @@
         </tbody>
       </table>
     </div>
-    <div class="slot-rules">
-      <div class="slot-rule"><b>1 slot = 1 produzione in 1 lingua</b><span>Stesso script girato da 2 talent in 2 lingue = 2 slot. Formati 9:16 + 4:5 e micro-fix del Venerdì restano dentro lo stesso slot.</span></div>
-      <div class="slot-rule"><b>Riallocazione flessibile tra paesi</b><span>Se un mercato accelera o frena, spostiamo gli slot tra country a inizio mese senza penali e senza sprecare capacity.</span></div>
-      <div class="slot-rule"><b>Cut-off copy: Giovedì ore 12:00</b><span>Luca consegna gli script il Martedì 12:00. Pillar approva qui in piattaforma entro Giovedì 12:00 prima dello shooting.</span></div>
-    </div>
+    <div style="margin-top:12px;font-size:13px;color:var(--muted)"><b>Regole slot:</b> 1 slot = 1 video originale in 1 lingua (formati 9:16 + 4:5 inclusi) · Slot riallocabili tra paesi a inizio mese · Consegna copy Mar 12:00, ok Pillar entro Gio 12:00.</div>
   </div>
 
   <!-- Documento di Produzione Interattivo -->
@@ -111,7 +106,6 @@
         <h2>Documento di Produzione · Sprint W01 (Editabile)</h2>
         <p>Clicca su un video per scrivere/modificare copy, hook, script e note regia, oppure cambia lo stato direttamente dalla tabella. Le modifiche si salvano automaticamente.</p>
       </div>
-      <button class="hub-btn" onclick="resetDemo()" style="font-size:12px">Ripristina dati demo</button>
     </div>
 
     <div class="filters" id="filters">
@@ -296,7 +290,7 @@ function render(){
   const checkN = items.filter(x=>x.stato==='Check Pillar').length;
   const appN = items.filter(x=>['Approvato','In Shooting','In Editing','Consegnato'].includes(x.stato)).length;
   const doneN = items.filter(x=>x.stato==='Consegnato').length;
-  document.getElementById('kpis').innerHTML = `
+  if(document.getElementById('kpis')) document.getElementById('kpis').innerHTML = `
     <div class="kpi accent"><b>${tot}</b><span>Brief attivi nel documento</span></div>
     <div class="kpi warn"><b>${checkN}</b><span>In attesa Check Pillar (cut-off Gio 12:00)</span></div>
     <div class="kpi"><b>${appN}</b><span>Approvati / in produzione</span></div>

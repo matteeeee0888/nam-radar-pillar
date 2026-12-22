@@ -72,10 +72,10 @@
 <body class="hub-page">
 <nav class="hub-nav" aria-label="Navigazione piattaforma Pillar">
   <div class="hub-nav-inner">
-    <a class="hub-brand" href="index.html"><span class="dot-nam">NAM</span> × Pillar · Creative Hub</a>
-    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar <span class="pill-n">3.944</span></a><a class="hub-tab" href="produzione.html">Produzione & Slot <span class="pill-n">Copy</span></a><a class="hub-tab" href="workflow.html">Workflow Mese/Mese <span class="pill-n">12 Paesi</span></a><a class="hub-tab active" href="talent.html">Talent & Casting <span class="pill-n">16</span></a><a class="hub-tab" href="governance.html">Governance & SLA <span class="pill-n">7gg</span></a></div>
+    <a class="hub-brand" href="index.html"><span class="dot-nam">NAM</span> × Pillar</a>
+    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar</a><a class="hub-tab" href="produzione.html">Produzione</a><a class="hub-tab" href="workflow.html">Workflow</a><a class="hub-tab active" href="talent.html">Talent</a><a class="hub-tab" href="governance.html">Governance</a></div>
     <div class="hub-right">
-      <button class="hub-btn" type="button" onclick="(function(){const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('pillar_theme',d)}catch(e){}})()">Tema</button>
+      <button class="hub-btn" title="Cambia tema" type="button" onclick="(function(){const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('pillar_theme',d)}catch(e){}})()">◐</button>
     </div>
   </div>
 </nav>
@@ -85,12 +85,8 @@
       <h1>Analisi &amp; Selezione Talent Reali (TalentDesk NAM)</h1>
       <div class="sub">Profili <b>reali</b> estratti direttamente dalla piattaforma TalentDesk NAM con i loro <b>video di presentazione originali</b>. Pillar può guardare ogni video, lasciare note e spostare i candidati in 1 clic tra <b>Da valutare</b>, <b>Interessanti</b> e <b>Approvati</b>.</div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="hub-btn" onclick="resetTalents()">Ripristina stato iniziale</button>
-    </div>
   </div>
 
-  <div class="kpis" id="talKpis"></div>
 
   <!-- Copertura reale per paese -->
   <div class="cov-strip" id="covStrip"></div>
@@ -325,7 +321,7 @@ function render(){
   const cNew = talents.filter(x=>x.status==='new').length;
   const cInt = talents.filter(x=>x.status==='int').length;
   const cApp = talents.filter(x=>x.status==='app').length;
-  document.getElementById('talKpis').innerHTML = `
+  if(document.getElementById('talKpis')) document.getElementById('talKpis').innerHTML = `
     <div class="kpi"><b>${talents.length}</b><span>Profili reali con video da TalentDesk NAM</span></div>
     <div class="kpi warn"><b>${cNew}</b><span>Da valutare da Pillar</span></div>
     <div class="kpi accent"><b>${cInt}</b><span>In Shortlist (Interessanti)</span></div>
