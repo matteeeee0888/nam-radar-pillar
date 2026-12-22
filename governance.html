@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Governance, Deliverable & SLA · NAM × Pillar Creative Hub</title>
+<link rel="stylesheet" href="hub.css">
+<script>(function(){try{const t=localStorage.getItem('pillar_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+  .gov-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:start}
+  @media (max-width:980px){.gov-grid{grid-template-columns:1fr}}
+  .g-list{display:flex; flex-direction:column; gap:10px}
+  .g-item{background:var(--bg); border:1px solid var(--line); border-left:4px solid var(--purple); border-radius:10px; padding:12px 14px}
+  .g-item.green{border-left-color:var(--accent)}
+  .g-item.blue{border-left-color:var(--blue)}
+  .g-item b{display:block; font-size:13.5px; font-weight:800; margin-bottom:2px}
+  .g-item span{font-size:12.5px; color:var(--muted); line-height:1.4}
+  .name-gen{background:#15150f; color:#fff; border-radius:12px; padding:16px 18px; margin-top:14px}
+  .name-out{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; font-weight:700; color:#d8b4fe; word-break:break-all; margin:8px 0 12px}
+  .chk-item{display:flex; gap:10px; align-items:flex-start; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:11px 13px; cursor:pointer}
+  .chk-item input{margin-top:3px; width:16px; height:16px; accent-color:var(--accent); cursor:pointer}
+  .chk-item.done{opacity:.65; text-decoration:line-through}
+  .prog-wrap{background:var(--bg); border:1px solid var(--line); border-radius:999px; height:10px; overflow:hidden; margin:10px 0 14px}
+  .prog-bar{height:100%; background:var(--accent); transition:.2s}
+</style>
+</head>
+<body class="hub-page">
+<nav class="hub-nav" aria-label="Navigazione piattaforma Pillar">
+  <div class="hub-nav-inner">
+    <a class="hub-brand" href="index.html"><span class="dot-nam">NAM</span> × Pillar · Creative Hub</a>
+    <div class="hub-tabs"><a class="hub-tab" href="index.html">Ads Radar <span class="pill-n">3.944</span></a><a class="hub-tab" href="produzione.html">Produzione & Slot <span class="pill-n">Copy</span></a><a class="hub-tab" href="workflow.html">Workflow Mese/Mese <span class="pill-n">12 Paesi</span></a><a class="hub-tab" href="talent.html">Talent & Casting <span class="pill-n">15</span></a><a class="hub-tab active" href="governance.html">Governance & SLA <span class="pill-n">7gg</span></a></div>
+    <div class="hub-right">
+      <button class="hub-btn" type="button" onclick="(function(){const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('pillar_theme',d)}catch(e){}})()">Tema</button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>Governance, Deliverable &amp; SLA Operativi</h1>
+      <div class="sub">Standard di consegna pronti per Ads Manager, rituali settimanali NAM e checklist onboarding 7 giorni per accendere la macchina su IT, ES, FR e PL.</div>
+    </div>
+    <span class="badge b-green">Da firma contratto a primi video: 14 giorni</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi accent"><b>Gio 18:00</b><span>Consegna fissa settimanale (Drive / Frame.io)</span></div>
+    <div class="kpi"><b>9:16 + 4:5</b><span>Formati inclusi + sub native + clean su richiesta</span></div>
+    <div class="kpi green"><b>12 mesi</b><span>Diritti Paid Media inclusi su ogni talent</span></div>
+    <div class="kpi"><b>48 ore</b><span>Finestra fissa approvazione copy (Mar 12 → Gio 12)</span></div>
+  </div>
+
+  <div class="gov-grid">
+    <!-- Col 1: Output & Naming -->
+    <div class="card">
+      <div class="card-head">
+        <div><h2>1. Output settimanale Pillar</h2><p>Cosa ricevete ogni Giovedì ore 18:00</p></div>
+        <span class="badge b-scale">Deliverable</span>
+      </div>
+      <div class="g-list">
+        <div class="g-item"><b>Alberatura Drive / Frame.io fissa</b><span>Country / Fase (TOF-MOF-BOF) / Settimana. Zero file sparsi o duplicati.</span></div>
+        <div class="g-item"><b>Formati ready-to-launch</b><span>9:16 (Reels/Stories) + 4:5 (Feed) con sottotitoli madrelingua hard-coded + versione clean su richiesta.</span></div>
+        <div class="g-item"><b>Copy &amp; diritti 12 mesi inclusi</b><span>Script approvato, primary text e headline Meta + licenza Paid Media 12 mesi su tutti i volti.</span></div>
+      </div>
+      <div class="name-gen">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#a1a1aa;font-weight:750">Standard Naming Media Buying (Live)</div>
+        <div class="name-out" id="nameOut">2026-W04_IT_TOF_Vito_Margini_9x16.mp4</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+          <select class="inp" id="nC" style="font-size:12px;padding:5px"><option>IT</option><option>ES</option><option>FR</option><option>PL</option><option>DE</option></select>
+          <select class="inp" id="nF" style="font-size:12px;padding:5px"><option>TOF</option><option>MOF</option><option>BOF</option><option>RESHOOT</option></select>
+          <select class="inp" id="nR" style="font-size:12px;padding:5px"><option>9x16</option><option>4x5</option></select>
+        </div>
+        <button class="hub-btn primary" style="margin-top:8px;width:100%;font-size:12px" onclick="copyName()">Copia naming standard</button>
+      </div>
+    </div>
+
+    <!-- Col 2: SLA & Rituali NAM -->
+    <div class="card">
+      <div class="card-head">
+        <div><h2>2. SLA, Rituali &amp; Qualità NAM</h2><p>Impegno operativo continuo</p></div>
+        <span class="badge b-green">Garanzia</span>
+      </div>
+      <div class="g-list">
+        <div class="g-item green"><b>Call settimanale fissa (30 min, Ven)</b><span>Matteo + Michael + Team Pillar: review CPL, Hook Rate, Hold Rate e scelta winner da replicare.</span></div>
+        <div class="g-item green"><b>QA pre-consegna su ogni video</b><span>Controllo audio, ortografia madrelingua, UI Pillar aggiornata e compliance policy Meta prima dell'upload.</span></div>
+        <div class="g-item green"><b>Buffer revisioni dedicato (Venerdì)</b><span>1 round di fix rapidi incluso ogni sprint su sottotitoli, cut, CTA o loghi senza slittare la settimana dopo.</span></div>
+        <div class="g-item green"><b>Riallocazione slot mensile</b><span>Spostate gli slot tra paesi con 1 messaggio Slack/email a inizio mese dentro i 1.500 video/anno.</span></div>
+        <div class="g-item green"><b>Canale Slack dedicato + Hub live</b><span>Un unico punto di contatto (Matteo strategia, Michael operations) + piattaforma sempre aggiornata.</span></div>
+      </div>
+    </div>
+
+    <!-- Col 3: Checklist Onboarding Pillar -->
+    <div class="card">
+      <div class="card-head">
+        <div><h2>3. Onboarding Pillar (7 giorni)</h2><p id="chkLabel">Checklist per partire subito</p></div>
+        <span class="badge b-exp">Interattiva</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" id="chkBar" style="width:0%"></div></div>
+      <div class="g-list" id="chkList"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CKEY = 'pillar_gov_chk_v1';
+const CHECKS = [
+  {id:'c1', title:'Accesso in lettura agli ad account Meta', sub:'Per collegare CPL, Hook Rate e Hold Rate reali ai nuovi script settimanali.'},
+  {id:'c2', title:'Brand kit, loghi & font ufficiali', sub:'Asset puliti per grafiche BOF, lower-third e schermate di chiusura.'},
+  {id:'c3', title:'Screen recording UI Pillar per lingua', sub:'Brevi clip app + flusso WhatsApp localizzati (IT, ES, FR, PL).'},
+  {id:'c4', title:'Glossario tecnico per paese', sub:'Termini approvati e claim da evitare per ogni mercato edile.'},
+  {id:'c5', title:'Conferma paesi Q1/Q2 (preavviso 30gg)', sub:'Sblocca subito il casting su TalentDesk per i mercati in apertura.'},
+  {id:'c6', title:'Nomina referente feedback copy (48h)', sub:'Un referente unico per paese per approvare entro Giovedì ore 12:00.'}
+];
+let state = {c1:true, c2:true, c3:false, c4:false, c5:false, c6:false};
+try{ const r = localStorage.getItem(CKEY); if(r) state = JSON.parse(r); }catch(e){}
+function saveChk(){ try{ localStorage.setItem(CKEY, JSON.stringify(state)); }catch(e){} }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000); }
+function updateName(){
+  const c=document.getElementById('nC').value, f=document.getElementById('nF').value, r=document.getElementById('nR').value;
+  document.getElementById('nameOut').textContent = `2026-W04_${c}_${f}_Vito_Margini_${r}.mp4`;
+}
+function copyName(){
+  navigator.clipboard && navigator.clipboard.writeText(document.getElementById('nameOut').textContent);
+  toast('Naming copiata negli appunti');
+}
+function renderChk(){
+  const done = CHECKS.filter(x=>state[x.id]).length;
+  document.getElementById('chkLabel').textContent = `${done} di ${CHECKS.length} completati`;
+  document.getElementById('chkBar').style.width = Math.round(done/CHECKS.length*100) + '%';
+  document.getElementById('chkList').innerHTML = CHECKS.map(x=>`
+    <label class="chk-item ${state[x.id]?'done':''}">
+      <input type="checkbox" ${state[x.id]?'checked':''} onchange="toggleChk('${x.id}')">
+      <div><b style="display:block;font-size:13.5px">${x.title}</b><span style="font-size:12.5px;color:var(--muted)">${x.sub}</span></div>
+    </label>
+  `).join('');
+}
+function toggleChk(id){ state[id]=!state[id]; saveChk(); renderChk(); }
+['nC','nF','nR'].forEach(id=>document.getElementById(id).addEventListener('change', updateName));
+renderChk();
+</script>
+</body>
+</html>
